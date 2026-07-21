@@ -15,7 +15,7 @@
 
 ## 在线体验
 
-访问 [GitHub Pages](https://guiii007.github.io/calc24/) 即可游玩。
+访问 [GitHub Pages](https://guiii007.github.io/calc24-game/) 即可游玩。
 
 ## 本地运行
 
