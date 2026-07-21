@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>像素24点</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #1a1a2e;
+      --card-bg: #24243a;
+      --accent: #f7d44a;
+      --muted: #4a4a6a;
+      --text: #e0e0e0;
+      --border: #0f0f1a;
+      --red: #e85d5d;
+      --green: #5de88a;
+      --white: #f4f4f8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Press Start 2P', cursive, monospace;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, #2a2a40 1px, transparent 1px);
+      background-size: 16px 16px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 0.5rem;
+      gap: 0.5rem;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      background: var(--card-bg);
+      border: 4px solid var(--border);
+      box-shadow: 4px 4px 0 var(--border);
+    }
+
+    .title {
+      font-size: 1.2rem;
+      color: var(--accent);
+      text-shadow: 2px 2px 0 var(--border);
+      margin: 0;
+      letter-spacing: 0.15em;
+    }
+
+    .stats {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .stat-box {
+      background: rgba(0,0,0,0.2);
+      border: 3px solid var(--border);
+      padding: 0.3rem 0.5rem;
+      font-size: 0.45rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .stat-box .val {
+      color: var(--accent);
+      font-size: 0.6rem;
+    }
+
+    .main-area {
+      flex: 1;
+      display: flex;
+      gap: 0.5rem;
+      min-height: 0;
+    }
+
+    .left-panel {
+      width: 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .side-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      font-size: 0.5rem;
+      border: 4px solid var(--border);
+      box-shadow: 5px 5px 0 var(--border);
+      background: var(--muted);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.05s, box-shadow 0.05s;
+      user-select: none;
+    }
+
+    .side-btn:active {
+      transform: translate(4px, 4px);
+      box-shadow: 1px 1px 0 var(--border);
+    }
+
+    .side-btn.solve-btn { background: var(--accent); color: var(--border); }
+    .side-btn.danger-btn { background: var(--red); color: var(--white); }
+
+    .game-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .card-area {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 1rem;
+      background: var(--card-bg);
+      border: 4px solid var(--border);
+      box-shadow: 4px 4px 0 var(--border);
+      flex: 1;
+      min-height: 0;
+    }
+
+    .poker-card {
+      aspect-ratio: 3/4;
+      min-width: 70px;
+      width: 18%;
+      max-width: 130px;
+      background: var(--white);
+      border: 4px solid var(--border);
+      box-shadow: 5px 5px 0 var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 0.3rem;
+      color: var(--border);
+      user-select: none;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s, border-color 0.1s;
+      position: relative;
+    }
+
+    .poker-card .corner {
+      position: absolute;
+      font-size: 0.5rem;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .poker-card .corner.top-left { top: 0.3rem; left: 0.3rem; }
+    .poker-card .corner.bottom-right { bottom: 0.3rem; right: 0.3rem; transform: rotate(180deg); }
+
+    .poker-card .corner .num-hint {
+      font-size: 0.32rem;
+      opacity: 0.55;
+      display: block;
+      margin-top: 1px;
+    }
+
+    .poker-card .suit-center {
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+
+    .poker-card.red { color: var(--red); }
+    .poker-card.result-card { background: var(--white); }
+
+    .poker-card .result-num {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--border);
+      text-align: center;
+      line-height: 1;
+    }
+
+    .poker-card.selected {
+      border-color: var(--accent);
+      box-shadow: 5px 5px 0 var(--accent);
+      transform: translateY(-8px);
+    }
+
+    .poker-card.fading {
+      animation: fadeOut 0.3s forwards;
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; transform: scale(0.5); }
+    }
+
+    .poker-card.spawning {
+      animation: spawnIn 0.3s ease-out;
+    }
+
+    @keyframes spawnIn {
+      0% { opacity: 0; transform: scale(0.5); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .operator-area {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.5rem;
+    }
+
+    .op-btn {
+      flex: 0 0 80px;
+      aspect-ratio: 1.4/1;
+      font-family: inherit;
+      font-size: 1.2rem;
+      border: 4px solid var(--border);
+      box-shadow: 5px 5px 0 var(--border);
+      background: var(--muted);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.05s, box-shadow 0.05s, background 0.1s;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .op-btn:active {
+      transform: translate(4px, 4px);
+      box-shadow: 1px 1px 0 var(--border);
+    }
+
+    .op-btn.ready {
+      background: var(--accent);
+      color: var(--border);
+    }
+
+    .op-btn.selected {
+      background: var(--green);
+      color: var(--border);
+      border-color: var(--border);
+      box-shadow: 3px 3px 0 var(--border);
+      transform: translate(2px, 2px);
+    }
+
+    .op-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .feedback {
+      flex: 0 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.5rem;
+      line-height: 1.4;
+      padding: 0.3rem;
+      border: 4px solid transparent;
+    }
+
+    .feedback.ok {
+      border-color: var(--green);
+      box-shadow: 4px 4px 0 var(--green);
+      color: var(--green);
+    }
+    .feedback.err {
+      border-color: var(--red);
+      box-shadow: 4px 4px 0 var(--red);
+      color: var(--red);
+    }
+    .feedback.info {
+      border-color: var(--accent);
+      box-shadow: 4px 4px 0 var(--accent);
+      color: var(--accent);
+    }
+
+    .victory-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .victory-overlay.show {
+      display: flex;
+      animation: victoryFade 0.3s ease-out;
+    }
+
+    @keyframes victoryFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .victory-text {
+      font-size: 2.5rem;
+      color: var(--accent);
+      text-shadow: 6px 6px 0 var(--border);
+      animation: victoryBounce 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes victoryBounce {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    .victory-score {
+      font-size: 1rem;
+      color: var(--green);
+    }
+
+    .no-solution-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--red);
+      color: var(--white);
+      padding: 0.5rem 1rem;
+      border: 4px solid var(--border);
+      box-shadow: 5px 5px 0 var(--border);
+      font-size: 0.6rem;
+      z-index: 50;
+    }
+
+    .solutions-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80%;
+      max-width: 600px;
+      max-height: 70vh;
+      overflow-y: auto;
+      background: var(--card-bg);
+      border: 4px solid var(--border);
+      box-shadow: 8px 8px 0 var(--border);
+      padding: 1rem;
+      z-index: 100;
+      display: none;
+    }
+
+    .solutions-box.open { display: block; }
+
+    .solutions-box h3 {
+      margin: 0 0 0.5rem;
+      font-size: 0.7rem;
+      color: var(--accent);
+    }
+
+    .solution-item {
+      padding: 0.25rem 0;
+      border-bottom: 2px dashed var(--muted);
+      font-size: 0.55rem;
+      line-height: 1.5;
+    }
+
+    .solution-item:last-child { border-bottom: none; }
+
+    .solutions-box .close-btn {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      width: 36px;
+      height: 36px;
+      font-family: inherit;
+      font-size: 0.6rem;
+      border: 3px solid var(--border);
+      box-shadow: 3px 3px 0 var(--border);
+      background: var(--red);
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .solutions-box .close-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--border);
+    }
+
+    .history-toggle {
+      position: absolute;
+      bottom: 0.5rem;
+      right: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+      font-size: 0.45rem;
+      color: var(--muted);
+      background: var(--card-bg);
+      border: 3px solid var(--border);
+      box-shadow: 3px 3px 0 var(--border);
+      padding: 0.3rem 0.5rem;
+      z-index: 10;
+    }
+
+    .history-panel {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card-bg);
+      border-top: 4px solid var(--border);
+      padding: 1rem;
+      font-size: 0.45rem;
+      line-height: 1.6;
+      max-height: 40vh;
+      overflow-y: auto;
+      display: none;
+      z-index: 100;
+    }
+
+    .history-panel.open { display: block; }
+
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 2px dashed var(--muted);
+      padding: 0.15rem 0;
+    }
+
+    .history-row:last-child { border-bottom: none; }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 99;
+      display: none;
+    }
+
+    .overlay.open { display: block; }
+
+    @keyframes flash {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .flash-ok { animation: flash 0.3s ease-in-out 2; }
+    .flash-err { animation: flash 0.2s ease-in-out 3; }
+
+    @media (max-width: 600px) {
+      .container { padding: 0.3rem; }
+      .top-bar { flex-direction: column; gap: 0.3rem; padding: 0.3rem; }
+      .title { font-size: 1rem; }
+      .stats { gap: 0.5rem; }
+      .stat-box { font-size: 0.35rem; padding: 0.2rem 0.3rem; }
+      .stat-box .val { font-size: 0.5rem; }
+      .main-area { flex-direction: column; }
+      .left-panel { width: 100%; flex-direction: row; height: 50px; }
+      .side-btn { flex: 1; font-size: 0.4rem; }
+      .poker-card { min-width: 55px; }
+      .poker-card .suit-center { font-size: 1.4rem; }
+      .poker-card .corner { font-size: 0.4rem; }
+      .poker-card .result-num { font-size: 1.3rem; }
+      .op-btn { font-size: 0.9rem; }
+      .feedback { font-size: 0.4rem; }
+    }
+
+    @media (min-width: 1000px) {
+      .title { font-size: 1.5rem; }
+      .stat-box { font-size: 0.55rem; padding: 0.4rem 0.6rem; }
+      .stat-box .val { font-size: 0.75rem; }
+      .poker-card .suit-center { font-size: 2.8rem; }
+      .poker-card .corner { font-size: 0.6rem; }
+      .poker-card .corner .num-hint { font-size: 0.38rem; }
+      .poker-card .result-num { font-size: 2.5rem; }
+      .op-btn { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <h1 class="title">24·</h1>
+      <div class="stats">
+        <div class="stat-box">SCORE<br/><span class="val" id="score">0</span></div>
+        <div class="stat-box">STREAK<br/><span class="val" id="streak">0</span></div>
+        <div class="stat-box">TIME<br/><span class="val" id="timer">0</span></div>
+      </div>
+    </div>
+
+    <div class="main-area">
+      <div class="left-panel">
+        <button class="side-btn" id="btnUndo">撤回</button>
+        <button class="side-btn solve-btn" id="btnSolve">解法</button>
+        <button class="side-btn danger-btn" id="btnNew">换牌</button>
+      </div>
+
+      <div class="game-area">
+        <div class="card-area" id="cardArea"></div>
+
+        <div class="operator-area" id="operatorArea">
+          <button class="op-btn" data-op="+">+</button>
+          <button class="op-btn" data-op="-">−</button>
+          <button class="op-btn" data-op="*">×</button>
+          <button class="op-btn" data-op="/">÷</button>
+        </div>
+
+        <div class="feedback" id="feedback">先选一张牌，再点运算符，最后选另一张牌</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="history-toggle" id="historyToggle">▼ 历史记录</div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="solutions-box" id="solutionsBox">
+    <button class="close-btn" id="btnCloseSolutions">×</button>
+    <h3 id="solTitle">解法</h3>
+    <div id="solList"></div>
+  </div>
+
+  <div class="solutions-box" id="historyPanel">
+    <button class="close-btn" id="btnCloseHistory">×</button>
+    <h3 id="historyTitle">历史记录</h3>
+    <div id="historyList">暂无记录</div>
+  </div>
+
+  <div class="victory-overlay" id="victoryOverlay">
+    <div class="victory-text">★ 24 ★</div>
+    <div class="victory-score">+10 分</div>
+  </div>
+
+  <script>
+    const SUITS = ['♠', '♥', '♦', '♣'];
+    const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+    const SUIT_COLORS = { '♠': 'black', '♣': 'black', '♥': 'red', '♦': 'red' };
+    const EPS = 1e-9;
+    const TARGET = 24;
+    const LS_KEY = 'pixel24_history';
+
+    function $(sel) { return document.querySelector(sel); }
+
+    let state = {
+      initialCards: [],   // 本局初始4张牌（用于失败重置）
+      cards: [],          // 当前牌组
+      undoStack: [],      // 撤回栈（支持连续撤回）
+      selectedCard: -1,   // 当前选中的第一张牌索引
+      selectedOp: '',     // 当前选中的运算符
+      step: 0,            // 当前运算步骤（0=初始4张，1=第一次合并后，2=第二次合并后）
+      score: 0,
+      streak: 0,
+      timer: 0,
+      timerId: null,
+      history: [],
+      usedHint: false,
+      noSolution: false,
+    };
+
+    function init() {
+      loadHistory();
+      newCards();
+      renderHistory();
+
+      $('#btnSolve').addEventListener('click', showAllSolutions);
+      $('#btnUndo').addEventListener('click', undo);
+      $('#btnNew').addEventListener('click', newCards);
+      $('#btnCloseSolutions').addEventListener('click', hideSolutions);
+      $('#btnCloseHistory').addEventListener('click', hideHistory);
+      $('#overlay').addEventListener('click', () => {
+        hideSolutions();
+        hideHistory();
+      });
+      $('#historyToggle').addEventListener('click', showHistory);
+
+      document.querySelectorAll('.op-btn').forEach(btn => {
+        btn.addEventListener('click', () => onOperatorClick(btn.dataset.op));
+      });
+    }
+
+    // ===== 计时器 =====
+    function startTimer() {
+      stopTimer();
+      state.timer = 0;
+      updateTimer();
+      state.timerId = setInterval(() => {
+        state.timer++;
+        updateTimer();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+    }
+
+    function updateTimer() {
+      $('#timer').textContent = state.timer;
+    }
+
+    // ===== 牌组管理 =====
+    function newCards() {
+      stopTimer();
+      state.initialCards = [];
+      state.cards = [];
+      state.undoStack = [];
+      state.selectedCard = -1;
+      state.selectedOp = '';
+      state.usedHint = false;
+      state.noSolution = false;
+      state.step = 0;
+      hideSolutions();
+      setFeedback('先选一张牌，再点运算符，最后选另一张牌', 'info');
+      updateOpButtons();
+      updateUndoBtn();
+
+      for (let i = 0; i < 4; i++) {
+        const rank = Math.floor(Math.random() * 13) + 1;
+        const suit = SUITS[Math.floor(Math.random() * 4)];
+        state.initialCards.push({ rank, suit, suitColor: SUIT_COLORS[suit] });
+      }
+      state.cards = cloneCards(state.initialCards);
+
+      // 立即检测是否有解
+      const nums = state.cards.map(c => c.rank);
+      const solutions = solve24(nums);
+      if (solutions.length === 0) {
+        state.noSolution = true;
+        setFeedback('⚠ 本局无解，可点击「换牌」开始新局', 'err');
+      }
+
+      renderCards();
+      startTimer();
+    }
+
+    function cloneCards(cards) {
+      return cards.map(c => ({ ...c }));
+    }
+
+    function resetCards() {
+      state.cards = cloneCards(state.initialCards);
+      state.undoStack = [];
+      state.selectedCard = -1;
+      state.selectedOp = '';
+      state.step = 0;
+      renderCards();
+      updateOpButtons();
+      updateUndoBtn();
+    }
+
+    function renderCards() {
+      const area = $('#cardArea');
+      area.innerHTML = '';
+      state.cards.forEach((c, idx) => {
+        const el = document.createElement('div');
+        const hasSuit = c.suit !== undefined;
+        const isRed = hasSuit && c.suitColor === 'red';
+        const isSelected = state.selectedCard === idx;
+        const classes = ['poker-card'];
+        if (isRed) classes.push('red');
+        if (isSelected) classes.push('selected');
+        if (!hasSuit) classes.push('result-card', 'spawning');
+
+        el.className = classes.join(' ');
+
+        if (c.bgColor) {
+          el.style.background = c.bgColor;
+        }
+
+        if (hasSuit) {
+          const label = RANKS[c.rank - 1];
+          const isSpecial = ['A', 'J', 'Q', 'K'].includes(label);
+          el.innerHTML = `
+            <div class="corner top-left">${label}${isSpecial ? `<span class="num-hint">(${c.rank})</span>` : ''}<br/>${c.suit}</div>
+            <div class="suit-center">${c.suit}</div>
+            <div class="corner bottom-right">${label}${isSpecial ? `<span class="num-hint">(${c.rank})</span>` : ''}<br/>${c.suit}</div>
+          `;
+        } else {
+          const num = Math.round(c.rank * 1000) / 1000;
+          el.innerHTML = `
+            <div class="result-num">${num}</div>
+          `;
+        }
+
+        el.addEventListener('click', () => onCardClick(idx));
+        area.appendChild(el);
+
+        if (!hasSuit) {
+          setTimeout(() => {
+            el.classList.remove('spawning');
+          }, 300);
+        }
+      });
+    }
+
+    function onCardClick(idx) {
+      if (state.cards.length === 1) return;
+      if (state.noSolution) return;
+
+      if (state.selectedCard === -1) {
+        // 第一步：选第一张牌
+        state.selectedCard = idx;
+      } else if (state.selectedOp === '') {
+        // 已选第一张，还没选运算符：切换第一张
+        if (state.selectedCard === idx) {
+          state.selectedCard = -1; // 取消选中
+        } else {
+          state.selectedCard = idx;
+        }
+      } else {
+        // 已选第一张和运算符：选第二张，立即合并
+        if (state.selectedCard === idx) {
+          // 点同一张：取消第一张选中
+          state.selectedCard = -1;
+          state.selectedOp = '';
+        } else {
+          mergeCards(state.selectedCard, idx, state.selectedOp);
+          return; // mergeCards 内部会渲染
+        }
+      }
+      renderCards();
+      updateOpButtons();
+      updateFeedbackHint();
+    }
+
+    function onOperatorClick(op) {
+      if (state.noSolution) {
+        setFeedback('本局无解，请点击「换牌」开始新局', 'err');
+        return;
+      }
+      if (state.selectedCard === -1) {
+        setFeedback('先选一张牌，再点运算符', 'err');
+        return;
+      }
+      if (state.selectedOp === op) {
+        // 再次点击同一运算符：取消
+        state.selectedOp = '';
+      } else {
+        state.selectedOp = op;
+      }
+      updateOpButtons();
+      updateFeedbackHint();
+    }
+
+    function mergeCards(i1, i2, op) {
+      const a = state.cards[i1];
+      const b = state.cards[i2];
+
+      if (op === '/' && Math.abs(b.rank) < EPS) {
+        setFeedback('除数不能为0', 'err');
+        flash($('.card-area'), 'flash-err');
+        state.selectedCard = -1;
+        state.selectedOp = '';
+        renderCards();
+        updateOpButtons();
+        return;
+      }
+
+      // 保存撤回状态（支持连续撤回）
+      state.undoStack.push({
+        cards: cloneCards(state.cards),
+        selectedCard: state.selectedCard,
+        selectedOp: state.selectedOp,
+        step: state.step,
+      });
+
+      const val = calc(a.rank, b.rank, op);
+      const newCard = createResultCard(val);
+
+      // 移除选中的两张（先移除大的，避免索引错位）
+      const removeIdxs = [i1, i2].sort((a, b) => b - a);
+      removeIdxs.forEach(i => state.cards.splice(i, 1));
+      state.selectedCard = -1;
+      state.selectedOp = '';
+
+      // 插入新牌（升序）
+      let inserted = false;
+      for (let i = 0; i < state.cards.length; i++) {
+        if (state.cards[i].rank > val) {
+          state.cards.splice(i, 0, newCard);
+          inserted = true;
+          break;
+        }
+      }
+      if (!inserted) state.cards.push(newCard);
+      state.step++;
+
+      renderCards();
+      updateOpButtons();
+      updateUndoBtn();
+
+      // 检查胜负
+      if (state.cards.length === 1) {
+        const final = state.cards[0].rank;
+        if (Math.abs(final - TARGET) < EPS) {
+          victory();
+        } else {
+          failure();
+        }
+      } else {
+        updateFeedbackHint();
+      }
+    }
+
+    function updateFeedbackHint() {
+      if (state.noSolution) {
+        setFeedback('⚠ 本局无解，可点击「换牌」开始新局', 'err');
+        return;
+      }
+      if (state.selectedCard === -1) {
+        setFeedback('先选一张牌', 'info');
+      } else if (state.selectedOp === '') {
+        const c = state.cards[state.selectedCard];
+        const label = isOriginalCard(c) ? RANKS[c.rank - 1] : String(Math.round(c.rank * 1000) / 1000);
+        setFeedback(`已选 ${label} (${Math.round(c.rank * 1000) / 1000})，再点运算符`, 'info');
+      } else {
+        const c = state.cards[state.selectedCard];
+        const label = isOriginalCard(c) ? RANKS[c.rank - 1] : String(Math.round(c.rank * 1000) / 1000);
+        setFeedback(`已选 ${label} (${Math.round(c.rank * 1000) / 1000}) + ${state.selectedOp}，再选另一张牌`, 'ok');
+      }
+    }
+
+    function undo() {
+      if (state.undoStack.length === 0) return;
+
+      const prev = state.undoStack.pop();
+      state.cards = prev.cards;
+      state.step = prev.step;
+      state.selectedCard = -1;
+      state.selectedOp = '';
+
+      renderCards();
+      updateOpButtons();
+      updateUndoBtn();
+      updateFeedbackHint();
+    }
+
+    function updateUndoBtn() {
+      const btn = $('#btnUndo');
+      btn.disabled = state.undoStack.length === 0;
+      if (state.undoStack.length === 0) {
+        btn.style.opacity = '0.4';
+      } else {
+        btn.style.opacity = '1';
+      }
+    }
+
+    function isOriginalCard(c) {
+      return c.suit !== undefined;
+    }
+
+    const STEP_COLORS = ['#f7d44a', '#ff8c00', '#ef4444'];
+
+    function createResultCard(val) {
+      const step = state.step;
+      const bgColor = STEP_COLORS[step] || STEP_COLORS[0];
+      if (val >= 1 && val <= 13 && Math.abs(val - Math.round(val)) < EPS) {
+        const rank = Math.round(val);
+        const suit = SUITS[Math.floor(Math.random() * 4)];
+        return { rank, suit, suitColor: SUIT_COLORS[suit], bgColor };
+      }
+      return { rank: val, bgColor };
+    }
+
+    function updateOpButtons() {
+      document.querySelectorAll('.op-btn').forEach(btn => {
+        const op = btn.dataset.op;
+        btn.classList.remove('ready', 'selected');
+        btn.disabled = state.noSolution;
+
+        if (state.selectedOp === op) {
+          btn.classList.add('selected');
+        } else if (state.selectedCard !== -1 && state.selectedOp === '' && !state.noSolution) {
+          btn.classList.add('ready');
+        }
+      });
+    }
+
+    function victory() {
+      const gained = state.usedHint ? 5 : 10;
+      state.score += gained;
+      state.streak++;
+      $('#score').textContent = state.score;
+      $('#streak').textContent = state.streak;
+      addHistory(true, state.usedHint);
+
+      const overlay = $('#victoryOverlay');
+      overlay.querySelector('.victory-score').textContent = `+${gained} 分`;
+      overlay.classList.add('show');
+
+      flash($('.container'), 'flash-ok');
+
+      setTimeout(() => {
+        overlay.classList.remove('show');
+        resetCards();
+      }, 1800);
+    }
+
+    function failure() {
+      setFeedback('❌ 不等于24，牌堆已重置，再试一次！', 'err');
+      flash($('.container'), 'flash-err');
+      // 不停计时、不扣分、重置牌组
+      setTimeout(() => {
+        resetCards();
+        updateFeedbackHint();
+      }, 800);
+    }
+
+    // ===== 求解器 =====
+    function solve24(nums) {
+      const results = [];
+      const perms = permutations(nums);
+
+      for (const p of perms) {
+        const [a, b, c, d] = p;
+        for (const o1 of OPS) {
+          for (const o2 of OPS) {
+            for (const o3 of OPS) {
+              const patterns = [
+                () => calc(calc(a, b, o1), calc(c, d, o2), o3),
+                () => calc(calc(calc(a, b, o1), c, o2), d, o3),
+                () => calc(calc(a, calc(b, c, o2), o1), d, o3),
+                () => calc(a, calc(calc(b, c, o2), d, o3), o1),
+                () => calc(a, calc(b, calc(c, d, o3), o2), o1),
+              ];
+              const exprs = [
+                `(${a}${o1}${b})${o3}(${c}${o2}${d})`,
+                `((${a}${o1}${b})${o2}${c})${o3}${d}`,
+                `(${a}${o1}(${b}${o2}${c}))${o3}${d}`,
+                `${a}${o1}((${b}${o2}${c})${o3}${d})`,
+                `${a}${o1}(${b}${o2}(${c}${o3}${d}))`,
+              ];
+
+              for (let i = 0; i < patterns.length; i++) {
+                try {
+                  const val = patterns[i]();
+                  if (Math.abs(val - TARGET) < EPS) {
+                    results.push(normalizeExpr(exprs[i]));
+                  }
+                } catch (_e) {}
+              }
+            }
+          }
+        }
+      }
+
+      const uniq = [...new Set(results)];
+      uniq.sort((a, b) => a.length - b.length);
+      return uniq.slice(0, 10);
+    }
+
+    const OPS = ['+', '-', '*', '/'];
+
+    function calc(a, b, op) {
+      if (op === '+') return a + b;
+      if (op === '-') return a - b;
+      if (op === '*') return a * b;
+      if (op === '/') {
+        if (Math.abs(b) < EPS) throw new Error('div0');
+        return a / b;
+      }
+      return NaN;
+    }
+
+    function permutations(arr) {
+      const res = [];
+      const used = new Array(arr.length).fill(false);
+      const cur = [];
+      function dfs() {
+        if (cur.length === arr.length) {
+          res.push(cur.slice());
+          return;
+        }
+        for (let i = 0; i < arr.length; i++) {
+          if (used[i]) continue;
+          let skip = false;
+          for (let j = 0; j < i; j++) {
+            if (!used[j] && arr[j] === arr[i]) { skip = true; break; }
+          }
+          if (skip) continue;
+          used[i] = true;
+          cur.push(arr[i]);
+          dfs();
+          cur.pop();
+          used[i] = false;
+        }
+      }
+      dfs();
+      return res;
+    }
+
+    function normalizeExpr(expr) {
+      return expr.replace(/\s+/g, '');
+    }
+
+    // ===== 解法 =====
+    function showAllSolutions() {
+      const solutions = solve24(state.initialCards.map(c => c.rank));
+      if (solutions.length === 0) {
+        setFeedback('本局无解', 'err');
+        return;
+      }
+      const box = $('#solutionsBox');
+      const list = $('#solList');
+      list.innerHTML = '';
+      solutions.forEach((s, i) => {
+        const div = document.createElement('div');
+        div.className = 'solution-item';
+        div.textContent = `${i + 1}. ${s} = 24`;
+        list.appendChild(div);
+      });
+      box.classList.add('open');
+      $('#overlay').classList.add('open');
+    }
+
+    function hideSolutions() {
+      $('#solutionsBox').classList.remove('open');
+      $('#overlay').classList.remove('open');
+    }
+
+    function showHistory() {
+      $('#historyPanel').classList.add('open');
+      $('#overlay').classList.add('open');
+    }
+
+    function hideHistory() {
+      $('#historyPanel').classList.remove('open');
+      $('#overlay').classList.remove('open');
+    }
+
+    // ===== 反馈与动画 =====
+    function setFeedback(text, type) {
+      const fb = $('#feedback');
+      fb.textContent = text;
+      fb.className = 'feedback' + (type ? ' ' + type : '');
+    }
+
+    function flash(el, cls) {
+      el.classList.remove('flash-ok', 'flash-err');
+      void el.offsetWidth;
+      el.classList.add(cls);
+      setTimeout(() => el.classList.remove(cls), 1000);
+    }
+
+    // ===== 历史记录 =====
+    function addHistory(success, usedHint) {
+      state.history.unshift({
+        time: new Date().toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        cards: state.initialCards.map(c => RANKS[c.rank - 1] + c.suit).join(' '),
+        success,
+        usedHint,
+        seconds: state.timer,
+      });
+      if (state.history.length > 10) state.history.pop();
+      saveHistory();
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const list = $('#historyList');
+      if (state.history.length === 0) {
+        list.textContent = '暂无记录';
+        return;
+      }
+      list.innerHTML = '';
+      state.history.forEach(h => {
+        const row = document.createElement('div');
+        row.className = 'history-row';
+        row.innerHTML = `<span>${h.time}</span><span>${h.seconds}s</span>`;
+        list.appendChild(row);
+      });
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (raw) state.history = JSON.parse(raw);
+      } catch (_e) { state.history = []; }
+    }
+
+    function saveHistory() {
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify(state.history));
+      } catch (_e) {}
+    }
+
+    init();
+  </script>
+</body>
+</html>
