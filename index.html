@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --game-font: "Press Start 2P", "Microsoft YaHei", sans-serif;
       --bg: #1a1a2e;
       --card-bg: #24243a;
       --accent: #f7d44a;
@@ -27,7 +28,7 @@
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: 'Press Start 2P', cursive, monospace;
+      font-family: var(--game-font);
       height: 100vh;
       width: 100vw;
       overflow: hidden;
@@ -126,8 +127,8 @@
       box-shadow: 1px 1px 0 var(--border);
     }
 
-    .side-btn.solve-btn { background: var(--accent); color: var(--border); }
-    .side-btn.danger-btn { background: var(--red); color: var(--white); }
+    .side-btn.solve-btn { background: color-mix(in srgb, var(--accent) 72%, transparent); color: var(--border); }
+    .side-btn.danger-btn { background: color-mix(in srgb, var(--red) 65%, transparent); color: white; }
 
     .game-area {
       flex: 1;
@@ -189,7 +190,7 @@
     }
 
     .poker-card .suit-center {
-      font-size: 2.2rem;
+      font-size: 2.4rem;
       line-height: 1;
     }
 
@@ -305,7 +306,7 @@
     .victory-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.8);
+      background: transparent;
       z-index: 200;
       display: none;
       flex-direction: column;
@@ -483,7 +484,7 @@
       .left-panel { width: 100%; flex-direction: row; height: 50px; }
       .side-btn { flex: 1; font-size: 0.4rem; }
       .poker-card { min-width: 55px; }
-      .poker-card .suit-center { font-size: 1.4rem; }
+      .poker-card .suit-center { font-size: 1.55rem; }
       .poker-card .corner { font-size: 0.4rem; }
       .poker-card .result-num { font-size: 1.3rem; }
       .op-btn { font-size: 0.9rem; }
@@ -494,12 +495,142 @@
       .title { font-size: 1.5rem; }
       .stat-box { font-size: 0.55rem; padding: 0.4rem 0.6rem; }
       .stat-box .val { font-size: 0.75rem; }
-      .poker-card .suit-center { font-size: 2.8rem; }
+      .poker-card .suit-center { font-size: 3.05rem; }
       .poker-card .corner { font-size: 0.6rem; }
       .poker-card .corner .num-hint { font-size: 0.38rem; }
       .poker-card .result-num { font-size: 2.5rem; }
       .op-btn { font-size: 1.5rem; }
     }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f4efdf;
+      --card-bg: #fffaf0;
+      --muted: #ded7c3;
+      --text: #29251e;
+      --accent: #805000;
+      --green: #166437;
+      --red: #a62e3e;
+    }
+    :root[data-theme="light"] body::before {
+      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%2272%22%20viewBox%3D%220%200%20120%2072%22%3E%3Cg%20transform%3D%22translate(12%207)%20rotate(-12%209%2011)%22%20stroke%3D%22%239b7964%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%2215%22%20height%3D%2220%22%20rx%3D%223%22%20fill%3D%22%23bcdad1%22%2F%3E%3Crect%20y%3D%223%22%20width%3D%2215%22%20height%3D%2220%22%20rx%3D%223%22%20fill%3D%22%23fff9e9%22%2F%3E%3Cpath%20d%3D%22M4%2012v1m7-1v1m-6%203q2.5%203%205%200%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(70%2044)%22%20fill%3D%22%23edb5ac%22%20stroke%3D%22%23b67d75%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M0%204C0-2%207-3%209%202c4-6%2011-4%2010%202-1%204-6%208-10%2011C5%2012%200%208%200%204Z%22%2F%3E%3Cpath%20d%3D%22M6%205v1m6-1v1m-5%202q2%202%204-1%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22m85%209%201.5%203.5L90%2014l-3.5%201.5L85%2019l-1.5-3.5L80%2014l3.5-1.5Z%22%20fill%3D%22%23dfbb78%22%2F%3E%3C%2Fsvg%3E");
+      background-size: 120px 72px;
+      opacity: .78;
+    }
+    :root[data-theme="light"] .feedback { background-color: var(--card-bg); }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    html, body { width: 100%; height: auto; overflow: auto; }
+    .container { height: auto; min-height: calc(100vh - 3rem); }
+    .main-area, .card-area { min-height: min-content; }
+    .settings, .settings label {
+      display: flex; align-items: center; flex-wrap: wrap; gap: .4rem;
+    }
+    .settings {
+      gap: .5rem 1.2rem; padding: .5rem .8rem;
+      background: var(--card-bg); border: 3px solid var(--border);
+      font: 1rem/1.4 var(--game-font);
+    }
+    .settings label {
+      position: relative; display: inline-block; padding-block: .3em;
+      line-height: 1.4; white-space: nowrap;
+    }
+    .settings label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .settings label:hover { text-decoration: underline; }
+    .settings select {
+      position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0;
+      font: inherit; cursor: pointer; background: var(--card-bg); color: var(--text);
+    }
+    .stats { flex-wrap: wrap; justify-content: center; }
+    .side-btn, .feedback, .solutions-box li, .history-toggle { font-size: 1rem; }
+    .stat-box, .stat-box .val, .solutions-box h3 { font-size: .85rem; }
+    .card-area {
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(5.2rem, 8rem);
+      align-content: center; justify-content: safe center; overflow-x: auto;
+      gap: clamp(6px, 1vw, 16px); padding: .75rem;
+    }
+    :root[data-layout="grid"] .card-area {
+      grid-auto-flow: row; grid-template-columns: repeat(2, minmax(5.2rem, 8rem));
+    }
+    .poker-card { width: 100%; min-width: 0; max-width: none; }
+    .poker-card .corner { font: bold 1.05rem/1 var(--game-font); }
+    .poker-card .corner .num-hint { font-size: .8em; opacity: 1; display: inline; }
+    .poker-card.red { color: #a62338; }
+    .poker-card .result-num { font: bold 1.55rem/1.1 var(--game-font); overflow-wrap: anywhere; }
+    .op-btn { flex: 0 1 5rem; min-width: 0; }
+    .history-toggle { position: relative; inset: auto; width: fit-content; margin: .5rem 0 .5rem auto; color: var(--text); }
+    [data-theme="light"] :is(.solve-btn, .danger-btn) { background: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--text); }
+    [data-theme="light"] .side-btn.danger-btn { background: color-mix(in srgb, var(--red) 35%, transparent); }
+    [data-theme="light"] .op-btn.ready { background: #d7e8df; color: #182b25; }
+    [data-theme="light"] .op-btn.selected { background: #a9d2bf; color: #182b25; }
+    [data-theme="light"] .poker-card.selected {
+      border-color: #528773;
+      box-shadow: 5px 5px 0 #528773;
+    }
+    .victory-message { padding: .8rem 1.2rem; background: var(--card-bg); border: 3px solid var(--border); box-shadow: 4px 4px var(--border); text-align: center; }
+    [data-theme="light"] .victory-text { color: #36664f; text-shadow: 3px 3px 0 #cedfc8; }
+    [data-theme="light"] .title { text-shadow: none; }
+    @media (max-width: 600px) {
+      .left-panel { height: auto; min-height: 3rem; }
+      .card-area { grid-auto-columns: minmax(3.8rem, 8rem); padding: 8px; }
+      .poker-card { min-height: 6.4rem; }
+    }
+    .play-table {
+      flex: 1; display: flex; align-items: center; flex-wrap: wrap;
+      justify-content: center; gap: 1rem; padding: .75rem;
+      background: var(--card-bg); border: 4px solid var(--border);
+      box-shadow: 4px 4px 0 var(--border); min-width: 0;
+    }
+    .play-table .card-area {
+      flex: 2 1 34rem; min-width: 0; max-width: 100%;
+      border: 0; box-shadow: none; padding: .5rem;
+    }
+    .puzzle { width: min(100%, var(--image-width, 640px), calc(40vh * var(--image-ratio, 1.333))); margin: 0; text-align: center; font: 1rem/1.5 var(--game-font); }
+    .puzzle-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr);
+      position: relative;
+      border: 3px solid var(--border); overflow: hidden;
+    }
+    .puzzle-grid img { display: block; width: 100%; height: auto; grid-area: 1/1/3/3; }
+    .puzzle-masks { position: absolute; inset: 0; display: grid; grid-template: 1fr 1fr / 1fr 1fr; }
+    .puzzle-grid span { display: grid; place-items: center; background: var(--card-bg); border: 1px dashed var(--muted); color: var(--text); }
+    .puzzle-grid span.revealed { opacity: 0; transition: opacity .65s; }
+    .puzzle a { color: var(--accent); }
+    #modeToggle { margin-inline-start: auto; font: inherit; padding: .3em .65em; background: var(--card-bg); color: var(--text); border: 2px solid currentColor; cursor: pointer; }
+    #modeToggle[aria-pressed="true"] { color: var(--accent); }
+    #btnUndo:disabled { background: color-mix(in srgb, var(--muted) 40%, transparent); color: var(--text); cursor: default; }
+    [data-font="clear"] { --game-font: "KaiTi", "楷体", "Kaiti SC", "STKaiti", cursive; }
+    [data-font="jelly"] { --game-font: ui-rounded, "YouYuan", "幼圆", "Arial Rounded MT Bold", system-ui, sans-serif; }
+    :is([data-font="clear"], [data-font="jelly"]) .poker-card {
+      container-type: inline-size;
+    }
+    :is([data-font="clear"], [data-font="jelly"]) .corner {
+      font-size: clamp(1.05rem, 22cqi, 1.6rem);
+    }
+    [data-font="clear"] .suit-center { font-size: min(68cqi, 4.6rem); }
+    [data-font="jelly"] .suit-center { font-size: min(53cqi, 3.4rem); }
+    [data-font="clear"] .poker-card :is(.corner, .suit-center, .result-num) {
+      font-family: "KaiTi", "楷体", "Kaiti SC", "STKaiti", Georgia, serif;
+      font-weight: 500;
+      font-style: oblique 9deg;
+    }
+    [data-font="clear"] .suit-center { transform: rotate(-5deg); }
+    [data-font="jelly"] .poker-card :is(.corner, .suit-center, .result-num) {
+      font-family: "Arial Rounded MT Bold", "YouYuan", "幼圆", ui-rounded, system-ui, sans-serif;
+      font-weight: 900;
+      -webkit-text-stroke: .025em currentColor;
+      paint-order: stroke fill;
+    }
+    [data-font="jelly"] .poker-card :is(.suit-center, .result-num) {
+      background-image: linear-gradient(170deg, currentColor 20%, color-mix(in srgb, currentColor 60%, white) 34%, currentColor 52%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 .035em .015em color-mix(in srgb, currentColor 40%, transparent));
+    }
+    @media (forced-colors: active) {
+      [data-font="jelly"] .poker-card :is(.suit-center, .result-num) { -webkit-text-fill-color: currentColor; }
+    }
+    button, select, option { font-family: inherit; }
+    [data-font="jelly"] :is(body, button, select, .settings, .puzzle) { font-weight: 700; }
+    [data-font="jelly"] :is(.title, .side-btn, .op-btn) { text-shadow: 0 .045em color-mix(in srgb, currentColor 30%, transparent); }
   </style>
 </head>
 <body>
@@ -513,6 +644,13 @@
       </div>
     </div>
 
+    <div class="settings" role="group" aria-label="显示设置">
+      <label><span>主题：</span><span class="setting-value" aria-hidden="true"></span><select id="theme"><option value="dark">深色</option><option value="light">浅色</option></select></label>
+      <label><span>字号：</span><span class="setting-value" aria-hidden="true"></span><select id="size"><option value="100">标准</option><option value="125">大字</option><option value="150">特大</option><option value="200">两倍大</option></select></label>
+      <label><span>牌面排列：</span><span class="setting-value" aria-hidden="true"></span><select id="layout"><option value="row">横排四张</option><option value="grid">两行两列</option></select></label>
+      <label><span>字体：</span><span class="setting-value" aria-hidden="true"></span><select id="font"><option value="pixel">经典像素</option><option value="clear">手写楷体</option><option value="jelly">果冻圆体</option></select></label>
+      <button id="modeToggle" aria-pressed="false" aria-controls="puzzle">我的拼图 · 0/4</button>
+    </div>
     <div class="main-area">
       <div class="left-panel">
         <button class="side-btn" id="btnUndo">撤回</button>
@@ -521,7 +659,17 @@
       </div>
 
       <div class="game-area">
-        <div class="card-area" id="cardArea"></div>
+        <div class="play-table">
+          <div class="card-area" id="cardArea"></div>
+          <figure class="puzzle" id="puzzle" hidden>
+            <div class="puzzle-grid" aria-hidden="true"><img id="puzzleImage" src="card-party.svg" alt=""><div class="puzzle-masks"><span>①</span><span>②</span><span>③</span><span>④</span></div></div>
+            <figcaption><span id="puzzleTitle">林间牌友会</span> · <b id="pieceCount" aria-live="polite">0/4</b><br>
+              <span id="pieceHint">每通关一次，揭开一块</span>
+              <a id="savePuzzle" href="card-party.svg" download="林间牌友会.svg" hidden>保存完整图片</a>
+              <button id="nextPuzzle" hidden>下一张拼图</button>
+            </figcaption>
+          </figure>
+        </div>
 
         <div class="operator-area" id="operatorArea">
           <button class="op-btn" data-op="+">+</button>
@@ -552,11 +700,41 @@
   </div>
 
   <div class="victory-overlay" id="victoryOverlay">
-    <div class="victory-text">★ 24 ★</div>
+    <div class="victory-message" role="status">
+    <div class="victory-text"><span aria-hidden="true">🎉</span> 24！</div>
     <div class="victory-score">+10 分</div>
+    </div>
   </div>
 
+  <script src="puzzle-catalog.js"></script>
   <script>
+    for (const id of ['theme', 'size', 'layout', 'font']) {
+      const select = document.getElementById(id);
+      const key = 'calc24.display.' + id;
+      function applySetting() {
+        if (id === 'size') document.documentElement.style.fontSize = select.value + '%';
+        document.documentElement.dataset[id] = select.value;
+        select.previousElementSibling.textContent = select.selectedOptions[0].textContent;
+      }
+      function restoreSetting() {
+        try {
+          const saved = localStorage.getItem(key);
+          if ([...select.options].some(option => option.value === saved)) select.value = saved;
+        } catch {}
+        applySetting();
+      }
+      restoreSetting();
+      window.addEventListener('pageshow', restoreSetting);
+      window.addEventListener('storage', event => {
+        if (event.key === key) restoreSetting();
+      });
+      function saveSetting() {
+        try { localStorage.setItem(key, select.value); } catch {}
+        applySetting();
+      }
+      select.addEventListener('input', saveSetting);
+      select.addEventListener('change', saveSetting);
+    }
     const SUITS = ['♠', '♥', '♦', '♣'];
     const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
     const SUIT_COLORS = { '♠': 'black', '♣': 'black', '♥': 'red', '♦': 'red' };
@@ -579,10 +757,96 @@
       timerId: null,
       history: [],
       usedHint: false,
-      noSolution: false,
     };
 
+    const puzzleKey = 'calc24.puzzle.card-party';
+    const collectionKey = 'calc24.collection.v1';
+    const starter = { id: 'starter', file: 'card-party.svg' };
+    const library = [starter, ...(window.puzzleCatalog || [])];
+    let played = [];
+    let current = starter;
+    function restoreCollection() {
+      try {
+        const record = JSON.parse(localStorage.getItem(collectionKey));
+        if (!record || !Array.isArray(record.played) || !Number.isInteger(record.pieces)) return false;
+        const image = library.find(item => String(item.id) === String(record.id));
+        if (!image) return false;
+        current = image;
+        played = record.played.map(String);
+        pieces = Math.max(0, Math.min(4, record.pieces));
+        return true;
+      } catch { return false; }
+    }
+    function persistPuzzle() {
+      try { localStorage.setItem(collectionKey, JSON.stringify({id: current.id, played, pieces})); } catch {}
+    }
+    function nextPicture() {
+      restoreCollection();
+      if (pieces !== 4) { renderPuzzle(); return; }
+      const fresh = library.filter(image => !played.includes(image.id));
+      if (!fresh.length) return;
+      current = fresh[Math.floor(Math.random() * fresh.length)];
+      played.push(current.id);
+      pieces = 0;
+      persistPuzzle();
+      renderPuzzle();
+    }
+    let pieces = 0;
+    let puzzleMode = false;
+    function renderPuzzle() {
+      const title = current === starter ? '林间牌友会' : '自然画册 · 第 ' + played.length + ' 幅';
+      $('#puzzleTitle').textContent = title;
+      if ($('#puzzleImage').getAttribute('src') !== current.file) $('#puzzleImage').src = current.file;
+      $('#savePuzzle').href = current.file;
+      $('#savePuzzle').download = title + (current === starter ? '.svg' : '.jpg');
+      const exhausted = library.every(image => played.includes(image.id));
+      $('#nextPuzzle').hidden = pieces !== 4;
+      $('#nextPuzzle').disabled = exhausted;
+      $('#nextPuzzle').textContent = exhausted ? '已集齐，等待新图' : '下一张拼图';
+      $('#puzzle').hidden = !puzzleMode;
+      $('#modeToggle').setAttribute('aria-pressed', String(puzzleMode));
+      $('#modeToggle').textContent = puzzleMode ? '返回经典模式' : '我的拼图 · ' + pieces + '/4';
+      document.querySelectorAll('.puzzle-grid span').forEach((tile, i) => {
+        tile.classList.toggle('revealed', i < pieces);
+      });
+      $('#pieceCount').textContent = pieces + '/4';
+      $('#pieceHint').hidden = pieces === 4;
+      $('#savePuzzle').hidden = pieces !== 4;
+    }
+
     function init() {
+      const picture = $('#puzzleImage');
+      function fitPuzzle() {
+        if (!picture.naturalWidth) return;
+        $('#puzzle').style.setProperty('--image-width', picture.naturalWidth + 'px');
+        $('#puzzle').style.setProperty('--image-ratio', picture.naturalWidth / picture.naturalHeight);
+      }
+      picture.addEventListener('load', fitPuzzle);
+      fitPuzzle();
+      $('#modeToggle').addEventListener('click', () => {
+        puzzleMode = !puzzleMode;
+        try { localStorage.setItem('calc24.mode', puzzleMode ? 'puzzle' : 'classic'); } catch {}
+        renderPuzzle();
+      });
+      try {
+        puzzleMode = localStorage.getItem('calc24.mode') === 'puzzle';
+        const saved = Number(localStorage.getItem(puzzleKey));
+        if (Number.isInteger(saved) && saved >= 0 && saved <= 4) pieces = saved;
+        if (!restoreCollection() && !pieces && library.length > 1) {
+          current = library[1 + Math.floor(Math.random() * (library.length - 1))];
+        }
+      } catch {}
+      if (!played.includes(current.id)) played.push(current.id);
+      try { if (!localStorage.getItem(collectionKey)) persistPuzzle(); } catch {}
+      function refreshCollection() {
+        if (restoreCollection()) renderPuzzle();
+      }
+      window.addEventListener('pageshow', refreshCollection);
+      window.addEventListener('storage', event => {
+        if (event.key === collectionKey) refreshCollection();
+      });
+      $('#nextPuzzle').addEventListener('click', nextPicture);
+      renderPuzzle();
       loadHistory();
       newCards();
       renderHistory();
@@ -623,6 +887,14 @@
     }
 
     // ===== 牌组管理 =====
+    function drawSolvableRanks() {
+      for (let attempt = 0; attempt < 24; attempt++) {
+        const ranks = Array.from({ length: 4 }, () => Math.floor(Math.random() * 13) + 1);
+        if (solve24(ranks, true).length) return ranks;
+      }
+      return [1, 2, 3, 4]; // 1 × 2 × 3 × 4 = 24
+    }
+
     function newCards() {
       stopTimer();
       state.initialCards = [];
@@ -631,27 +903,17 @@
       state.selectedCard = -1;
       state.selectedOp = '';
       state.usedHint = false;
-      state.noSolution = false;
       state.step = 0;
       hideSolutions();
       setFeedback('先选一张牌，再点运算符，最后选另一张牌', 'info');
       updateOpButtons();
       updateUndoBtn();
 
-      for (let i = 0; i < 4; i++) {
-        const rank = Math.floor(Math.random() * 13) + 1;
+      for (const rank of drawSolvableRanks()) {
         const suit = SUITS[Math.floor(Math.random() * 4)];
         state.initialCards.push({ rank, suit, suitColor: SUIT_COLORS[suit] });
       }
       state.cards = cloneCards(state.initialCards);
-
-      // 立即检测是否有解
-      const nums = state.cards.map(c => c.rank);
-      const solutions = solve24(nums);
-      if (solutions.length === 0) {
-        state.noSolution = true;
-        setFeedback('⚠ 本局无解，可点击「换牌」开始新局', 'err');
-      }
 
       renderCards();
       startTimer();
@@ -719,7 +981,6 @@
 
     function onCardClick(idx) {
       if (state.cards.length === 1) return;
-      if (state.noSolution) return;
 
       if (state.selectedCard === -1) {
         // 第一步：选第一张牌
@@ -748,10 +1009,6 @@
     }
 
     function onOperatorClick(op) {
-      if (state.noSolution) {
-        setFeedback('本局无解，请点击「换牌」开始新局', 'err');
-        return;
-      }
       if (state.selectedCard === -1) {
         setFeedback('先选一张牌，再点运算符', 'err');
         return;
@@ -827,10 +1084,6 @@
     }
 
     function updateFeedbackHint() {
-      if (state.noSolution) {
-        setFeedback('⚠ 本局无解，可点击「换牌」开始新局', 'err');
-        return;
-      }
       if (state.selectedCard === -1) {
         setFeedback('先选一张牌', 'info');
       } else if (state.selectedOp === '') {
@@ -840,7 +1093,8 @@
       } else {
         const c = state.cards[state.selectedCard];
         const label = isOriginalCard(c) ? RANKS[c.rank - 1] : String(Math.round(c.rank * 1000) / 1000);
-        setFeedback(`已选 ${label} (${Math.round(c.rank * 1000) / 1000}) + ${state.selectedOp}，再选另一张牌`, 'ok');
+        const symbol = { '+': '+', '-': '−', '*': '×', '/': '÷' }[state.selectedOp];
+        setFeedback(`已选 ${label} ${symbol}，再选另一张牌`, 'ok');
       }
     }
 
@@ -862,11 +1116,6 @@
     function updateUndoBtn() {
       const btn = $('#btnUndo');
       btn.disabled = state.undoStack.length === 0;
-      if (state.undoStack.length === 0) {
-        btn.style.opacity = '0.4';
-      } else {
-        btn.style.opacity = '1';
-      }
     }
 
     function isOriginalCard(c) {
@@ -890,17 +1139,22 @@
       document.querySelectorAll('.op-btn').forEach(btn => {
         const op = btn.dataset.op;
         btn.classList.remove('ready', 'selected');
-        btn.disabled = state.noSolution;
 
         if (state.selectedOp === op) {
           btn.classList.add('selected');
-        } else if (state.selectedCard !== -1 && state.selectedOp === '' && !state.noSolution) {
+        } else if (state.selectedCard !== -1 && state.selectedOp === '') {
           btn.classList.add('ready');
         }
       });
     }
 
     function victory() {
+      if (puzzleMode) restoreCollection();
+      if (puzzleMode && pieces < 4) {
+        pieces++;
+        persistPuzzle();
+        renderPuzzle();
+      }
       const gained = state.usedHint ? 5 : 10;
       state.score += gained;
       state.streak++;
@@ -912,11 +1166,10 @@
       overlay.querySelector('.victory-score').textContent = `+${gained} 分`;
       overlay.classList.add('show');
 
-      flash($('.container'), 'flash-ok');
 
       setTimeout(() => {
         overlay.classList.remove('show');
-        resetCards();
+        newCards();
       }, 1800);
     }
 
@@ -931,7 +1184,7 @@
     }
 
     // ===== 求解器 =====
-    function solve24(nums) {
+    function solve24(nums, firstOnly = false) {
       const results = [];
       const perms = permutations(nums);
 
@@ -960,6 +1213,7 @@
                   const val = patterns[i]();
                   if (Math.abs(val - TARGET) < EPS) {
                     results.push(normalizeExpr(exprs[i]));
+                    if (firstOnly) return results;
                   }
                 } catch (_e) {}
               }
