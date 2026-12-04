@@ -18,5 +18,25 @@ window.puzzleCatalog = [
     "id": "5135818",
     "file": "puzzles/5135818.jpg",
     "source": "https://stockcake.com/i/kawaii-rainy-garden_5135818_2119705?utm_source=mcp"
+  },
+  {
+    "id": "298538",
+    "file": "puzzles/298538.jpg",
+    "source": "https://stockcake.com/i/autumn-dance-freedom_298538_363542?utm_source=mcp"
+  },
+  {
+    "id": "5348668",
+    "file": "puzzles/5348668.jpg",
+    "source": "https://stockcake.com/i/glowing-autumn-doorway_5348668_2178691?utm_source=mcp"
+  },
+  {
+    "id": "1224786",
+    "file": "puzzles/1224786.jpg",
+    "source": "https://stockcake.com/i/majestic-autumn-turkey_1224786_867021?utm_source=mcp"
+  },
+  {
+    "id": "5341495",
+    "file": "puzzles/5341495.jpg",
+    "source": "https://stockcake.com/i/golden-autumn-forest_5341495_2176847?utm_source=mcp"
   }
 ];
