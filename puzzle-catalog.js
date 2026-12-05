@@ -38,5 +38,25 @@ window.puzzleCatalog = [
     "id": "5341495",
     "file": "puzzles/5341495.jpg",
     "source": "https://stockcake.com/i/golden-autumn-forest_5341495_2176847?utm_source=mcp"
+  },
+  {
+    "id": "1436656",
+    "file": "puzzles/1436656.jpg",
+    "source": "https://stockcake.com/i/winter-mountain-landscape_1436656_1091715?utm_source=mcp"
+  },
+  {
+    "id": "5417889",
+    "file": "puzzles/5417889.jpg",
+    "source": "https://stockcake.com/i/lone-winter-birch_5417889_2203745?utm_source=mcp"
+  },
+  {
+    "id": "1091378",
+    "file": "puzzles/1091378.jpg",
+    "source": "https://stockcake.com/i/winter-mountain-reflection_1091378_1143799?utm_source=mcp"
+  },
+  {
+    "id": "5398310",
+    "file": "puzzles/5398310.jpg",
+    "source": "https://stockcake.com/i/lonely-winter-sleigh_5398310_2198209?utm_source=mcp"
   }
 ];
