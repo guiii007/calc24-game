@@ -58,5 +58,25 @@ window.puzzleCatalog = [
     "id": "5398310",
     "file": "puzzles/5398310.jpg",
     "source": "https://stockcake.com/i/lonely-winter-sleigh_5398310_2198209?utm_source=mcp"
+  },
+  {
+    "id": "3490146",
+    "file": "puzzles/3490146.jpg",
+    "source": "https://stockcake.com/i/golden-harvest-sunset_3490146_1634874?utm_source=mcp"
+  },
+  {
+    "id": "5404242",
+    "file": "puzzles/5404242.jpg",
+    "source": "https://stockcake.com/i/summer-country-walk_5404242_2198842?utm_source=mcp"
+  },
+  {
+    "id": "4601144",
+    "file": "puzzles/4601144.jpg",
+    "source": "https://stockcake.com/i/miniature-countryside-paradise_4601144_1988494?utm_source=mcp"
+  },
+  {
+    "id": "5163062",
+    "file": "puzzles/5163062.jpg",
+    "source": "https://stockcake.com/i/misty-winding-road_5163062_2134774?utm_source=mcp"
   }
 ];
