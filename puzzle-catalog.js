@@ -78,5 +78,25 @@ window.puzzleCatalog = [
     "id": "5163062",
     "file": "puzzles/5163062.jpg",
     "source": "https://stockcake.com/i/misty-winding-road_5163062_2134774?utm_source=mcp"
+  },
+  {
+    "id": "1029561",
+    "file": "puzzles/1029561.jpg",
+    "source": "https://stockcake.com/i/idyllic-riverside-view_1029561_832418?utm_source=mcp"
+  },
+  {
+    "id": "5383885",
+    "file": "puzzles/5383885.jpg",
+    "source": "https://stockcake.com/i/child-flying-kite_5383885_2190794?utm_source=mcp"
+  },
+  {
+    "id": "505964",
+    "file": "puzzles/505964.jpg",
+    "source": "https://stockcake.com/i/idyllic-village-path_505964_648802?utm_source=mcp"
+  },
+  {
+    "id": "5371833",
+    "file": "puzzles/5371833.jpg",
+    "source": "https://stockcake.com/i/golden-hour-hoops_5371833_2184850?utm_source=mcp"
   }
 ];
