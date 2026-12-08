@@ -98,5 +98,25 @@ window.puzzleCatalog = [
     "id": "5371833",
     "file": "puzzles/5371833.jpg",
     "source": "https://stockcake.com/i/golden-hour-hoops_5371833_2184850?utm_source=mcp"
+  },
+  {
+    "id": "2700048",
+    "file": "puzzles/2700048.jpg",
+    "source": "https://stockcake.com/i/colorful-birdhouse-artistry_2700048_1500839?utm_source=mcp"
+  },
+  {
+    "id": "5104266",
+    "file": "puzzles/5104266.jpg",
+    "source": "https://stockcake.com/i/women-washing-silks_5104266_2107491?utm_source=mcp"
+  },
+  {
+    "id": "2751587",
+    "file": "puzzles/2751587.jpg",
+    "source": "https://stockcake.com/i/colorful-bird-collection_2751587_1551775?utm_source=mcp"
+  },
+  {
+    "id": "5168574",
+    "file": "puzzles/5168574.jpg",
+    "source": "https://stockcake.com/i/zen-garden-serenity_5168574_2113569?utm_source=mcp"
   }
 ];
