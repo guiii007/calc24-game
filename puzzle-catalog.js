@@ -118,5 +118,25 @@ window.puzzleCatalog = [
     "id": "5168574",
     "file": "puzzles/5168574.jpg",
     "source": "https://stockcake.com/i/zen-garden-serenity_5168574_2113569?utm_source=mcp"
+  },
+  {
+    "id": "3010110",
+    "file": "puzzles/3010110.jpg",
+    "source": "https://stockcake.com/i/bountiful-orchard-picking_3010110_1603558?utm_source=mcp"
+  },
+  {
+    "id": "5407151",
+    "file": "puzzles/5407151.jpg",
+    "source": "https://stockcake.com/i/red-apple-illustration_5407151_2201148?utm_source=mcp"
+  },
+  {
+    "id": "457883",
+    "file": "puzzles/457883.jpg",
+    "source": "https://stockcake.com/i/orchard-morning-glow_457883_706467?utm_source=mcp"
+  },
+  {
+    "id": "5373688",
+    "file": "puzzles/5373688.jpg",
+    "source": "https://stockcake.com/i/feast-and-famine_5373688_2187907?utm_source=mcp"
   }
 ];
