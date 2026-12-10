@@ -138,5 +138,25 @@ window.puzzleCatalog = [
     "id": "5373688",
     "file": "puzzles/5373688.jpg",
     "source": "https://stockcake.com/i/feast-and-famine_5373688_2187907?utm_source=mcp"
+  },
+  {
+    "id": "1813231",
+    "file": "puzzles/1813231.jpg",
+    "source": "https://stockcake.com/i/floating-village-dreams_1813231_1271815?utm_source=mcp"
+  },
+  {
+    "id": "5315043",
+    "file": "puzzles/5315043.jpg",
+    "source": "https://stockcake.com/i/sleepy-summer-meadow_5315043_2169978?utm_source=mcp"
+  },
+  {
+    "id": "212555",
+    "file": "puzzles/212555.jpg",
+    "source": "https://stockcake.com/i/vineyard-sunset-glow_212555_39008?utm_source=mcp"
+  },
+  {
+    "id": "5308840",
+    "file": "puzzles/5308840.jpg",
+    "source": "https://stockcake.com/i/retro-cartoon-flight_5308840_2167613?utm_source=mcp"
   }
 ];
