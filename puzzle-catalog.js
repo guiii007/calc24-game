@@ -158,5 +158,25 @@ window.puzzleCatalog = [
     "id": "5308840",
     "file": "puzzles/5308840.jpg",
     "source": "https://stockcake.com/i/retro-cartoon-flight_5308840_2167613?utm_source=mcp"
+  },
+  {
+    "id": "1417341",
+    "file": "puzzles/1417341.jpg",
+    "source": "https://stockcake.com/i/autumn-river-sunrise_1417341_614099?utm_source=mcp"
+  },
+  {
+    "id": "5369791",
+    "file": "puzzles/5369791.jpg",
+    "source": "https://stockcake.com/i/autumn-forest-fairy_5369791_2186595?utm_source=mcp"
+  },
+  {
+    "id": "492228",
+    "file": "puzzles/492228.jpg",
+    "source": "https://stockcake.com/i/autumn-forest-road_492228_328437?utm_source=mcp"
+  },
+  {
+    "id": "5365582",
+    "file": "puzzles/5365582.jpg",
+    "source": "https://stockcake.com/i/autumn-path-adventure_5365582_2181648?utm_source=mcp"
   }
 ];
