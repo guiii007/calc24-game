@@ -178,5 +178,25 @@ window.puzzleCatalog = [
     "id": "5365582",
     "file": "puzzles/5365582.jpg",
     "source": "https://stockcake.com/i/autumn-path-adventure_5365582_2181648?utm_source=mcp"
+  },
+  {
+    "id": "1268714",
+    "file": "puzzles/1268714.jpg",
+    "source": "https://stockcake.com/i/sunset-mountain-reflection_1268714_966102?utm_source=mcp"
+  },
+  {
+    "id": "5266548",
+    "file": "puzzles/5266548.jpg",
+    "source": "https://stockcake.com/i/misty-mountain-lake_5266548_2155465?utm_source=mcp"
+  },
+  {
+    "id": "1256591",
+    "file": "puzzles/1256591.jpg",
+    "source": "https://stockcake.com/i/sunset-mountain-view_1256591_1101330?utm_source=mcp"
+  },
+  {
+    "id": "5257773",
+    "file": "puzzles/5257773.jpg",
+    "source": "https://stockcake.com/i/autumn-mountain-reflections_5257773_2153717?utm_source=mcp"
   }
 ];
