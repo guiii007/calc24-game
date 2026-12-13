@@ -198,5 +198,25 @@ window.puzzleCatalog = [
     "id": "5257773",
     "file": "puzzles/5257773.jpg",
     "source": "https://stockcake.com/i/autumn-mountain-reflections_5257773_2153717?utm_source=mcp"
+  },
+  {
+    "id": "1061363",
+    "file": "puzzles/1061363.jpg",
+    "source": "https://stockcake.com/i/butterflies-galore-serenity_1061363_1141665?utm_source=mcp"
+  },
+  {
+    "id": "5336089",
+    "file": "puzzles/5336089.jpg",
+    "source": "https://stockcake.com/i/dancing-red-rose_5336089_2174284?utm_source=mcp"
+  },
+  {
+    "id": "1253630",
+    "file": "puzzles/1253630.jpg",
+    "source": "https://stockcake.com/i/butterflies-over-typewriter_1253630_87199?utm_source=mcp"
+  },
+  {
+    "id": "5290046",
+    "file": "puzzles/5290046.jpg",
+    "source": "https://stockcake.com/i/smiling-sugar-skull_5290046_2157884?utm_source=mcp"
   }
 ];
