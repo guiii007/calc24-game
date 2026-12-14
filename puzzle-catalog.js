@@ -218,5 +218,25 @@ window.puzzleCatalog = [
     "id": "5290046",
     "file": "puzzles/5290046.jpg",
     "source": "https://stockcake.com/i/smiling-sugar-skull_5290046_2157884?utm_source=mcp"
+  },
+  {
+    "id": "1968482",
+    "file": "puzzles/1968482.jpg",
+    "source": "https://stockcake.com/i/misty-orchard-dawn_1968482_1328830?utm_source=mcp"
+  },
+  {
+    "id": "5355202",
+    "file": "puzzles/5355202.jpg",
+    "source": "https://stockcake.com/i/apple-pulls-friend_5355202_2176451?utm_source=mcp"
+  },
+  {
+    "id": "2654232",
+    "file": "puzzles/2654232.jpg",
+    "source": "https://stockcake.com/i/golden-orchard-harvest_2654232_1492999?utm_source=mcp"
+  },
+  {
+    "id": "5277699",
+    "file": "puzzles/5277699.jpg",
+    "source": "https://stockcake.com/i/lonely-stormy-orchard_5277699_2153705?utm_source=mcp"
   }
 ];
