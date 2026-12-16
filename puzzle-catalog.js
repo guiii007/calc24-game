@@ -238,5 +238,25 @@ window.puzzleCatalog = [
     "id": "5277699",
     "file": "puzzles/5277699.jpg",
     "source": "https://stockcake.com/i/lonely-stormy-orchard_5277699_2153705?utm_source=mcp"
+  },
+  {
+    "id": "5056120",
+    "file": "puzzles/5056120.jpg",
+    "source": "https://stockcake.com/i/spring-meadow-blossoms_5056120_2098533?utm_source=mcp"
+  },
+  {
+    "id": "5165831",
+    "file": "puzzles/5165831.jpg",
+    "source": "https://stockcake.com/i/paper-flower-meadow_5165831_2136766?utm_source=mcp"
+  },
+  {
+    "id": "5402492",
+    "file": "puzzles/5402492.jpg",
+    "source": "https://stockcake.com/i/spring-meadow-magic_5402492_2195634?utm_source=mcp"
+  },
+  {
+    "id": "5126137",
+    "file": "puzzles/5126137.jpg",
+    "source": "https://stockcake.com/i/pixel-dandelion-meadow_5126137_2106743?utm_source=mcp"
   }
 ];
