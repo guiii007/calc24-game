@@ -258,5 +258,25 @@ window.puzzleCatalog = [
     "id": "5126137",
     "file": "puzzles/5126137.jpg",
     "source": "https://stockcake.com/i/pixel-dandelion-meadow_5126137_2106743?utm_source=mcp"
+  },
+  {
+    "id": "920022",
+    "file": "puzzles/920022.jpg",
+    "source": "https://stockcake.com/i/mountain-lake-view_920022_268606?utm_source=mcp"
+  },
+  {
+    "id": "5375772",
+    "file": "puzzles/5375772.jpg",
+    "source": "https://stockcake.com/i/wrench-by-lake_5375772_2183415?utm_source=mcp"
+  },
+  {
+    "id": "1220506",
+    "file": "puzzles/1220506.jpg",
+    "source": "https://stockcake.com/i/mountain-lake-reflection_1220506_304200?utm_source=mcp"
+  },
+  {
+    "id": "5352179",
+    "file": "puzzles/5352179.jpg",
+    "source": "https://stockcake.com/i/sepia-mountain-lake_5352179_2176225?utm_source=mcp"
   }
 ];
