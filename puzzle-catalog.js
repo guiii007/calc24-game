@@ -278,5 +278,25 @@ window.puzzleCatalog = [
     "id": "5352179",
     "file": "puzzles/5352179.jpg",
     "source": "https://stockcake.com/i/sepia-mountain-lake_5352179_2176225?utm_source=mcp"
+  },
+  {
+    "id": "1237754",
+    "file": "puzzles/1237754.jpg",
+    "source": "https://stockcake.com/i/colorful-butterfly-assortment_1237754_827755?utm_source=mcp"
+  },
+  {
+    "id": "869483",
+    "file": "puzzles/869483.jpg",
+    "source": "https://stockcake.com/i/colorful-butterfly-release_869483_1024242?utm_source=mcp"
+  },
+  {
+    "id": "3016870",
+    "file": "puzzles/3016870.jpg",
+    "source": "https://stockcake.com/i/colorful-metamorphic-celebration_3016870_1438065?utm_source=mcp"
+  },
+  {
+    "id": "5287942",
+    "file": "puzzles/5287942.jpg",
+    "source": "https://stockcake.com/i/joyful-bunny-leaping_5287942_2155804?utm_source=mcp"
   }
 ];
