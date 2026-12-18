@@ -298,5 +298,25 @@ window.puzzleCatalog = [
     "id": "5287942",
     "file": "puzzles/5287942.jpg",
     "source": "https://stockcake.com/i/joyful-bunny-leaping_5287942_2155804?utm_source=mcp"
+  },
+  {
+    "id": "3315801",
+    "file": "puzzles/3315801.jpg",
+    "source": "https://stockcake.com/i/enchanted-woodland-home_3315801_1526792?utm_source=mcp"
+  },
+  {
+    "id": "5353711",
+    "file": "puzzles/5353711.jpg",
+    "source": "https://stockcake.com/i/woodland-animal-tea_5353711_2180093?utm_source=mcp"
+  },
+  {
+    "id": "2654651",
+    "file": "puzzles/2654651.jpg",
+    "source": "https://stockcake.com/i/woodland-friends-gather_2654651_1540604?utm_source=mcp"
+  },
+  {
+    "id": "5311379",
+    "file": "puzzles/5311379.jpg",
+    "source": "https://stockcake.com/i/brave-woodland-friends_5311379_2169529?utm_source=mcp"
   }
 ];
