@@ -318,5 +318,25 @@ window.puzzleCatalog = [
     "id": "5311379",
     "file": "puzzles/5311379.jpg",
     "source": "https://stockcake.com/i/brave-woodland-friends_5311379_2169529?utm_source=mcp"
+  },
+  {
+    "id": "5297393",
+    "file": "puzzles/5297393.jpg",
+    "source": "https://stockcake.com/i/countryside-savings-house_5297393_2162490?utm_source=mcp"
+  },
+  {
+    "id": "4283517",
+    "file": "puzzles/4283517.jpg",
+    "source": "https://stockcake.com/i/family-evening-stroll_4283517_1901081?utm_source=mcp"
+  },
+  {
+    "id": "5274505",
+    "file": "puzzles/5274505.jpg",
+    "source": "https://stockcake.com/i/summer-hillside-daydream_5274505_2156272?utm_source=mcp"
+  },
+  {
+    "id": "5242763",
+    "file": "puzzles/5242763.jpg",
+    "source": "https://stockcake.com/i/pixel-autumn-festival_5242763_2149528?utm_source=mcp"
   }
 ];
