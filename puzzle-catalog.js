@@ -338,5 +338,25 @@ window.puzzleCatalog = [
     "id": "5242763",
     "file": "puzzles/5242763.jpg",
     "source": "https://stockcake.com/i/pixel-autumn-festival_5242763_2149528?utm_source=mcp"
+  },
+  {
+    "id": "510424",
+    "file": "puzzles/510424.jpg",
+    "source": "https://stockcake.com/i/winter-wonderland-scene_510424_867890?utm_source=mcp"
+  },
+  {
+    "id": "5394234",
+    "file": "puzzles/5394234.jpg",
+    "source": "https://stockcake.com/i/frosty-winter-sunrise_5394234_2199621?utm_source=mcp"
+  },
+  {
+    "id": "1636317",
+    "file": "puzzles/1636317.jpg",
+    "source": "https://stockcake.com/i/pristine-snow-landscape_1636317_1195708?utm_source=mcp"
+  },
+  {
+    "id": "5386771",
+    "file": "puzzles/5386771.jpg",
+    "source": "https://stockcake.com/i/russian-winter-twilight_5386771_2194795?utm_source=mcp"
   }
 ];
