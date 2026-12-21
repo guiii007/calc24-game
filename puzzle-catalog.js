@@ -358,5 +358,25 @@ window.puzzleCatalog = [
     "id": "5386771",
     "file": "puzzles/5386771.jpg",
     "source": "https://stockcake.com/i/russian-winter-twilight_5386771_2194795?utm_source=mcp"
+  },
+  {
+    "id": "1246887",
+    "file": "puzzles/1246887.jpg",
+    "source": "https://stockcake.com/i/underwater-coral-beauty_1246887_996716?utm_source=mcp"
+  },
+  {
+    "id": "5359037",
+    "file": "puzzles/5359037.jpg",
+    "source": "https://stockcake.com/i/underwater-coral-portrait_5359037_2181404?utm_source=mcp"
+  },
+  {
+    "id": "161714",
+    "file": "puzzles/161714.jpg",
+    "source": "https://stockcake.com/i/underwater-coral-scene_161714_22786?utm_source=mcp"
+  },
+  {
+    "id": "5202596",
+    "file": "puzzles/5202596.jpg",
+    "source": "https://stockcake.com/i/underwater-coral-reef-museum_5202596_2137416?utm_source=mcp"
   }
 ];
