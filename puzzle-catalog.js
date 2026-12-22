@@ -378,5 +378,25 @@ window.puzzleCatalog = [
     "id": "5202596",
     "file": "puzzles/5202596.jpg",
     "source": "https://stockcake.com/i/underwater-coral-reef-museum_5202596_2137416?utm_source=mcp"
+  },
+  {
+    "id": "5359282",
+    "file": "puzzles/5359282.jpg",
+    "source": "https://stockcake.com/i/woodland-school-morning_5359282_2161266?utm_source=mcp"
+  },
+  {
+    "id": "3882544",
+    "file": "puzzles/3882544.jpg",
+    "source": "https://stockcake.com/i/moonlit-woodland-dreams_3882544_1690679?utm_source=mcp"
+  },
+  {
+    "id": "2033597",
+    "file": "puzzles/2033597.jpg",
+    "source": "https://stockcake.com/i/woodland-friends-dance_2033597_1311032?utm_source=mcp"
+  },
+  {
+    "id": "3831371",
+    "file": "puzzles/3831371.jpg",
+    "source": "https://stockcake.com/i/magical-woodland-wonder_3831371_1746462?utm_source=mcp"
   }
 ];
