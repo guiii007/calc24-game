@@ -398,5 +398,25 @@ window.puzzleCatalog = [
     "id": "3831371",
     "file": "puzzles/3831371.jpg",
     "source": "https://stockcake.com/i/magical-woodland-wonder_3831371_1746462?utm_source=mcp"
+  },
+  {
+    "id": "4139711",
+    "file": "puzzles/4139711.jpg",
+    "source": "https://stockcake.com/i/layered-garden-sanctuary_4139711_1855745?utm_source=mcp"
+  },
+  {
+    "id": "5238561",
+    "file": "puzzles/5238561.jpg",
+    "source": "https://stockcake.com/i/golden-feather-garden_5238561_2147151?utm_source=mcp"
+  },
+  {
+    "id": "2949380",
+    "file": "puzzles/2949380.jpg",
+    "source": "https://stockcake.com/i/feathered-morning-sanctuary_2949380_1566733?utm_source=mcp"
+  },
+  {
+    "id": "5203516",
+    "file": "puzzles/5203516.jpg",
+    "source": "https://stockcake.com/i/snail-nature-sketch_5203516_2124431?utm_source=mcp"
   }
 ];
