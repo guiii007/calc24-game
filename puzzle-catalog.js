@@ -418,5 +418,25 @@ window.puzzleCatalog = [
     "id": "5203516",
     "file": "puzzles/5203516.jpg",
     "source": "https://stockcake.com/i/snail-nature-sketch_5203516_2124431?utm_source=mcp"
+  },
+  {
+    "id": "1385163",
+    "file": "puzzles/1385163.jpg",
+    "source": "https://stockcake.com/i/lush-garden-greenhouse_1385163_452301?utm_source=mcp"
+  },
+  {
+    "id": "5205182",
+    "file": "puzzles/5205182.jpg",
+    "source": "https://stockcake.com/i/kawaii-pocket-watch-garden_5205182_2124675?utm_source=mcp"
+  },
+  {
+    "id": "4248129",
+    "file": "puzzles/4248129.jpg",
+    "source": "https://stockcake.com/i/garden-sunset-dreams_4248129_1893438?utm_source=mcp"
+  },
+  {
+    "id": "5198828",
+    "file": "puzzles/5198828.jpg",
+    "source": "https://stockcake.com/i/magical-garden-birds_5198828_2139144?utm_source=mcp"
   }
 ];
