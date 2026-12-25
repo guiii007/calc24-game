@@ -438,5 +438,25 @@ window.puzzleCatalog = [
     "id": "5198828",
     "file": "puzzles/5198828.jpg",
     "source": "https://stockcake.com/i/magical-garden-birds_5198828_2139144?utm_source=mcp"
+  },
+  {
+    "id": "1099263",
+    "file": "puzzles/1099263.jpg",
+    "source": "https://stockcake.com/i/ethereal-blue-flower_1099263_855653?utm_source=mcp"
+  },
+  {
+    "id": "5421990",
+    "file": "puzzles/5421990.jpg",
+    "source": "https://stockcake.com/i/leap-through-flowers_5421990_2204844?utm_source=mcp"
+  },
+  {
+    "id": "302695",
+    "file": "puzzles/302695.jpg",
+    "source": "https://stockcake.com/i/idyllic-cottage-garden_302695_136108?utm_source=mcp"
+  },
+  {
+    "id": "5383404",
+    "file": "puzzles/5383404.jpg",
+    "source": "https://stockcake.com/i/joyful-flower-gardener_5383404_2192610?utm_source=mcp"
   }
 ];
