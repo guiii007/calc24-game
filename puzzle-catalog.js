@@ -458,5 +458,25 @@ window.puzzleCatalog = [
     "id": "5383404",
     "file": "puzzles/5383404.jpg",
     "source": "https://stockcake.com/i/joyful-flower-gardener_5383404_2192610?utm_source=mcp"
+  },
+  {
+    "id": "3325841",
+    "file": "puzzles/3325841.jpg",
+    "source": "https://stockcake.com/i/animals-decorating-together_3325841_1630785?utm_source=mcp"
+  },
+  {
+    "id": "4216822",
+    "file": "puzzles/4216822.jpg",
+    "source": "https://stockcake.com/i/woodland-friends-adventure_4216822_1883177?utm_source=mcp"
+  },
+  {
+    "id": "4512211",
+    "file": "puzzles/4512211.jpg",
+    "source": "https://stockcake.com/i/woodland-friends-unite_4512211_1966681?utm_source=mcp"
+  },
+  {
+    "id": "5301975",
+    "file": "puzzles/5301975.jpg",
+    "source": "https://stockcake.com/i/woodland-morning-stretch_5301975_2166042?utm_source=mcp"
   }
 ];
