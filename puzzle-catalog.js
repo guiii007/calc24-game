@@ -478,5 +478,25 @@ window.puzzleCatalog = [
     "id": "5301975",
     "file": "puzzles/5301975.jpg",
     "source": "https://stockcake.com/i/woodland-morning-stretch_5301975_2166042?utm_source=mcp"
+  },
+  {
+    "id": "4991559",
+    "file": "puzzles/4991559.jpg",
+    "source": "https://stockcake.com/i/connected-woodland-community_4991559_2085875?utm_source=mcp"
+  },
+  {
+    "id": "5409165",
+    "file": "puzzles/5409165.jpg",
+    "source": "https://stockcake.com/i/moonlit-woodland-concert_5409165_2201611?utm_source=mcp"
+  },
+  {
+    "id": "4463300",
+    "file": "puzzles/4463300.jpg",
+    "source": "https://stockcake.com/i/woodland-friends-gathering_4463300_1951117?utm_source=mcp"
+  },
+  {
+    "id": "5387510",
+    "file": "puzzles/5387510.jpg",
+    "source": "https://stockcake.com/i/cozy-woodland-workshop_5387510_2195611?utm_source=mcp"
   }
 ];
