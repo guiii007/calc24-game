@@ -498,5 +498,25 @@ window.puzzleCatalog = [
     "id": "5387510",
     "file": "puzzles/5387510.jpg",
     "source": "https://stockcake.com/i/cozy-woodland-workshop_5387510_2195611?utm_source=mcp"
+  },
+  {
+    "id": "1447261",
+    "file": "puzzles/1447261.jpg",
+    "source": "https://stockcake.com/i/birds-at-sunrise_1447261_203945?utm_source=mcp"
+  },
+  {
+    "id": "5213349",
+    "file": "puzzles/5213349.jpg",
+    "source": "https://stockcake.com/i/biopunk-water-estuary_5213349_2138494?utm_source=mcp"
+  },
+  {
+    "id": "1052576",
+    "file": "puzzles/1052576.jpg",
+    "source": "https://stockcake.com/i/parrots-in-flight_1052576_702055?utm_source=mcp"
+  },
+  {
+    "id": "5233796",
+    "file": "puzzles/5233796.jpg",
+    "source": "https://stockcake.com/i/persian-garden-courtyard_5233796_2145930?utm_source=mcp"
   }
 ];
