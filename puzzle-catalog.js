@@ -518,5 +518,25 @@ window.puzzleCatalog = [
     "id": "5233796",
     "file": "puzzles/5233796.jpg",
     "source": "https://stockcake.com/i/persian-garden-courtyard_5233796_2145930?utm_source=mcp"
+  },
+  {
+    "id": "1429126",
+    "file": "puzzles/1429126.jpg",
+    "source": "https://stockcake.com/i/butterflies-on-riverbank_1429126_251544?utm_source=mcp"
+  },
+  {
+    "id": "5253046",
+    "file": "puzzles/5253046.jpg",
+    "source": "https://stockcake.com/i/happy-sugar-skull_5253046_2150439?utm_source=mcp"
+  },
+  {
+    "id": "3741995",
+    "file": "puzzles/3741995.jpg",
+    "source": "https://stockcake.com/i/butterflies-take-flight_3741995_1683854?utm_source=mcp"
+  },
+  {
+    "id": "3219663",
+    "file": "puzzles/3219663.jpg",
+    "source": "https://stockcake.com/i/magical-camera-butterflies_3219663_1388041?utm_source=mcp"
   }
 ];
