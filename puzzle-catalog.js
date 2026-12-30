@@ -538,5 +538,25 @@ window.puzzleCatalog = [
     "id": "3219663",
     "file": "puzzles/3219663.jpg",
     "source": "https://stockcake.com/i/magical-camera-butterflies_3219663_1388041?utm_source=mcp"
+  },
+  {
+    "id": "3197033",
+    "file": "puzzles/3197033.jpg",
+    "source": "https://stockcake.com/i/isometric-mango-harvest_3197033_1671379?utm_source=mcp"
+  },
+  {
+    "id": "5279975",
+    "file": "puzzles/5279975.jpg",
+    "source": "https://stockcake.com/i/quiet-hillside-reading_5279975_2153566?utm_source=mcp"
+  },
+  {
+    "id": "4666634",
+    "file": "puzzles/4666634.jpg",
+    "source": "https://stockcake.com/i/citrus-grove-geometry_4666634_2002962?utm_source=mcp"
+  },
+  {
+    "id": "4954848",
+    "file": "puzzles/4954848.jpg",
+    "source": "https://stockcake.com/i/golden-harvest-glow_4954848_2076526?utm_source=mcp"
   }
 ];
