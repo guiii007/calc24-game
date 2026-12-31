@@ -558,5 +558,25 @@ window.puzzleCatalog = [
     "id": "4954848",
     "file": "puzzles/4954848.jpg",
     "source": "https://stockcake.com/i/golden-harvest-glow_4954848_2076526?utm_source=mcp"
+  },
+  {
+    "id": "4727065",
+    "file": "puzzles/4727065.jpg",
+    "source": "https://stockcake.com/i/garden-bird-song_4727065_2005768?utm_source=mcp"
+  },
+  {
+    "id": "1417169",
+    "file": "puzzles/1417169.jpg",
+    "source": "https://stockcake.com/i/birds-at-birdbath_1417169_149924?utm_source=mcp"
+  },
+  {
+    "id": "1448941",
+    "file": "puzzles/1448941.jpg",
+    "source": "https://stockcake.com/i/birds-at-feeder_1448941_616713?utm_source=mcp"
+  },
+  {
+    "id": "5376574",
+    "file": "puzzles/5376574.jpg",
+    "source": "https://stockcake.com/i/fairy-storybook-magic_5376574_2187772?utm_source=mcp"
   }
 ];
