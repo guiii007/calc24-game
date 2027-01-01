@@ -578,5 +578,25 @@ window.puzzleCatalog = [
     "id": "5376574",
     "file": "puzzles/5376574.jpg",
     "source": "https://stockcake.com/i/fairy-storybook-magic_5376574_2187772?utm_source=mcp"
+  },
+  {
+    "id": "2111047",
+    "file": "puzzles/2111047.jpg",
+    "source": "https://stockcake.com/i/woodland-squirrel-gathering_2111047_1357510?utm_source=mcp"
+  },
+  {
+    "id": "5213377",
+    "file": "puzzles/5213377.jpg",
+    "source": "https://stockcake.com/i/wise-owl-teacher_5213377_2141828?utm_source=mcp"
+  },
+  {
+    "id": "3932833",
+    "file": "puzzles/3932833.jpg",
+    "source": "https://stockcake.com/i/woodland-friends-together_3932833_1757534?utm_source=mcp"
+  },
+  {
+    "id": "5446285",
+    "file": "puzzles/5446285.jpg",
+    "source": "https://stockcake.com/i/woodland-christmas-decorating_5446285_2211144?utm_source=mcp"
   }
 ];
