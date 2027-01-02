@@ -598,5 +598,25 @@ window.puzzleCatalog = [
     "id": "5446285",
     "file": "puzzles/5446285.jpg",
     "source": "https://stockcake.com/i/woodland-christmas-decorating_5446285_2211144?utm_source=mcp"
+  },
+  {
+    "id": "5442615",
+    "file": "puzzles/5442615.jpg",
+    "source": "https://stockcake.com/i/watercolor-wonderland-garden_5442615_2210129?utm_source=mcp"
+  },
+  {
+    "id": "5422414",
+    "file": "puzzles/5422414.jpg",
+    "source": "https://stockcake.com/i/moonlit-persian-romance_5422414_2205193?utm_source=mcp"
+  },
+  {
+    "id": "3975443",
+    "file": "puzzles/3975443.jpg",
+    "source": "https://stockcake.com/i/enchanted-garden-cottage_3975443_1771016?utm_source=mcp"
+  },
+  {
+    "id": "4458780",
+    "file": "puzzles/4458780.jpg",
+    "source": "https://stockcake.com/i/garden-cottage-dreams_4458780_1953063?utm_source=mcp"
   }
 ];
